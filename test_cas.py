@@ -1,20 +1,9 @@
-"""Behavioral tests for the clap/silence DFA in cas.py.
 
-Run with: python -m pytest -v -s test_cas.py
-
-Each parameter is a separately reported pytest case. With -s, the suite prints
-its expected and actual acceptance result for every input sequence.
-"""
 
 import pytest
 
 from cas import dfa
 
-
-# Acceptance is determined by the number of "clap" symbols modulo four:
-# remainders 2 and 3 end in final states q2 and q3; remainders 0 and 1 do not.
-# The sequences also exercise each transition, including each state's silence
-# self-loop and each clap edge (q0->q1->q2->q3->q0).
 CASES = [
     pytest.param([], False, id="empty-input-starts-in-nonfinal-q0"),
     pytest.param(["silence"], False, id="q0-silence-loop"),
